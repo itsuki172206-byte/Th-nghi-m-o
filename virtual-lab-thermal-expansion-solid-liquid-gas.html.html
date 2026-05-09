@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Bộ thí nghiệm ảo | Nở vì nhiệt của chất RẮN - LỎNG - KHÍ | STEM Vật lý</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(145deg, #c0d0e8 0%, #9bb5db 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, sans-serif;
+            margin: 0;
+            padding: 20px 18px;
+        }
+
+        .master-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: rgba(250, 248, 240, 0.96);
+            border-radius: 56px;
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 240, 0.9);
+            overflow: hidden;
+            padding: 20px 28px 32px;
+            backdrop-filter: blur(2px);
+        }
+
+        .unified-header {
+            text-align: center;
+            margin-bottom: 28px;
+            border-bottom: 2px solid #ffc285;
+            padding-bottom: 12px;
+        }
+        .unified-header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #0a3a5a, #1f7cae);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0 0 5px;
+        }
+        .unified-header p {
+            color: #2b5a82;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .three-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 20px 0 10px;
+        }
+        .column {
+            flex: 1;
+            min-width: 320px;
+            background: #fefcf5;
+            border-radius: 44px;
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #ffecce;
+            transition: all 0.2s;
+        }
+        .column-header {
+            background: #fff1e0;
+            padding: 16px 14px 12px;
+            text-align: center;
+            border-bottom: 2px solid #ffcd94;
+        }
+        .column-header h2 {
+            margin: 0;
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .column-header span.badge {
+            background: #1f4870;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 36px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .column-content {
+            padding: 20px 18px 24px;
+        }
+
+        /* Chất rắn: không thước, hai thanh */
+        .solid-container {
+            background: #eae3d2;
+            border-radius: 40px;
+            padding: 24px 16px;
+            margin-bottom: 20px;
+        }
+        .bars-comparison {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: #f7f2e4;
+            border-radius: 48px;
+            padding: 12px 16px;
+        }
+        .bar-label {
+            width: 110px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            background: #e9e0cf;
+            padding: 6px 12px;
+            border-radius: 40px;
+            text-align: center;
+            color: #2d3e50;
+        }
+        .bar-graphic {
+            flex: 1;
+            min-width: 200px;
+            height: 62px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .metal-bar {
+            height: 52px;
+            border-radius: 40px;
+            transition: width 0.12s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 18px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            background: linear-gradient(90deg, #bd7430, #e3a060);
+        }
+        .control-bar {
+            background: linear-gradient(90deg, #6f7e8f, #8f9eb0);
+        }
+        .bar-length-value {
+            font-size: 0.75rem;
+            background: rgba(0,0,0,0.6);
+            padding: 2px 8px;
+            border-radius: 30px;
+        }
+        .solid-note {
+            font-size: 0.7rem;
+            text-align: center;
+            background: #f1e7d9;
+            border-radius: 32px;
+            padding: 6px;
+            margin-top: 16px;
+        }
+
+        .param-group {
+            margin: 12px 0;
+        }
+        .param-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .btn-small {
+            background: #ffaa55;
+            border: none;
+            border-radius: 60px;
+            padding: 6px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .btn-small:active {
+            transform: scale(0.96);
+        }
+        input.l0-input, input.v0-input {
+            width: 110px;
+            padding: 8px;
+            border-radius: 60px;
+            border: 1px solid #ccc;
+            text-align: center;
+            font-weight: 600;
+        }
+        .slider-style {
+            width: 100%;
+            margin: 8px 0;
+        }
+        .material-btns {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        .mat-btn {
+            background: #eef2fc;
+            border: none;
+            border-radius: 30px;
+            padding: 6px 12px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            transition: 0.1s;
+        }
+        .mat-btn.active {
+            background: #ffb347;
+            color: #2d2b24;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .info-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 6px;
+            text-align: center;
+            flex: 1;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .stat-card .stat-val {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #022b49;
+        }
+        .stat-unit {
+            font-size: 0.65rem;
+            color: #5a6e7c;
+        }
+
+        .beaker-wrapper {
+            background: #f4efe1;
+            border-radius: 48px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        canvas.beaker-canvas {
+            background: #fffef7;
+            border-radius: 28px;
+            width: 100%;
+            height: auto;
+        }
+        .overflow-warning {
+            color: #c0392b;
+            font-weight: bold;
+            font-size: 11px;
+            text-align: center;
+            background: #ffe0d9;
+            border-radius: 30px;
+            display: inline-block;
+            padding: 2px 12px;
+        }
+
+        .cylinder-wrap {
+            background: #f4efe1;
+            border-radius: 48px;
+            padding: 12px;
+        }
+        canvas.gas-canvas {
+            background: #fefcf7;
+            border-radius: 32px;
+            width: 100%;
+            height: auto;
+        }
+        .gas-badge {
+            text-align: center;
+            background: #1f3f5c;
+            padding: 6px;
+            border-radius: 60px;
+            color: white;
+            font-size: 0.7rem;
+            margin-top: 8px;
+        }
+
+        .temp-label {
+            font-weight: 700;
+            margin-top: 14px;
+            margin-bottom: 4px;
+        }
+        .note-micro {
+            background: #e6f2ff;
+            border-radius: 28px;
+            padding: 8px;
+            font-size: 0.7rem;
+            margin-top: 14px;
+            text-align: center;
+        }
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #2c3e66;
+            margin-top: 28px;
+            border-top: 1px solid #ddd6c5;
+            padding-top: 14px;
+        }
+        @media (max-width: 950px) {
+            .three-columns { flex-direction: column; }
+            .master-container { padding: 16px; }
+            .bar-label { width: 90px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="master-container">
+    <div class="unified-header">
+        <h1>🧪 SỰ NỞ VÌ NHIỆT CỦA CÁC CHẤT | RẮN - LỎNG - KHÍ</h1>
+        <p>📐 Công thức: Rắn ΔL = α·L₀·ΔT &nbsp;|&nbsp; Lỏng ΔV = β·V₀·ΔT &nbsp;|&nbsp; Khí V = V₀(1 + γ·ΔT) (γ = 1/273.15 K⁻¹)</p>
+    </div>
+
+    <div class="three-columns">
+        <!-- ========================================== CỘT 1: CHẤT RẮN ================================= -->
+        <div class="column">
+            <div class="column-header">
+                <h2>🔩 CHẤT RẮN</h2>
+                <span class="badge">Nở dài · ΔL = α·L₀·ΔT</span>
+            </div>
+            <div class="column-content">
+                <div class="solid-container">
+                    <div class="bars-comparison">
+                        <div class="bar-item">
+                            <div class="bar-label">🔥 Thanh thí nghiệm</div>
+                            <div class="bar-graphic">
+                                <div id="expMetalBar" class="metal-bar" style="width: 200px;">
+                                    <span id="expLengthLabel" class="bar-length-value">-- mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">⚖️ Thanh đối chứng</div>
+                            <div class="bar-graphic">
+                                <div id="refMetalBar" class="metal-bar control-bar" style="width: 200px;">
+                                    <span id="refLengthLabel" class="bar-length-value">-- mm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="solid-note">
+                        📐 Thanh đối chứng giữ nguyên chiều dài L₀ (tại 25°C). Thanh thí nghiệm nở/co theo nhiệt độ (-50 → 700°C).
+                    </div>
+                </div>
+
+                <div class="param-group">
+                    <div class="param-row">
+                        <span>📏 L₀ (mm) tại 25°C</span>
+                        <input type="number" id="solidL0Input" class="l0-input" step="any" value="200.0">
+                        <button id="applySolidL0" class="btn-small">Cập nhật</button>
+                    </div>
+                    <div class="material-btns" id="solidMaterialGroup">
+                        <button class="mat-btn active" data-solid="copper">🔶 Đồng (17×10⁻⁶/K)</button>
+                        <button class="mat-btn" data-solid="aluminum">⚪ Nhôm (24×10⁻⁶/K)</button>
+                        <button class="mat-btn" data-solid="iron">⚙️ Sắt (12×10⁻⁶/K)</button>
+                    </div>
+                    <div class="temp-label">🌡️ Nhiệt độ thanh thí nghiệm: <span id="solidTempVal">25</span> °C (-50 .. 700)</div>
+                    <input type="range" id="solidTempSlider" class="slider-style" min="-50" max="700" value="25" step="1">
+                </div>
+                <div class="info-stats">
+                    <div class="stat-card"><div>📏 L (mm)</div><div class="stat-val" id="solidCurrentL">---</div></div>
+                    <div class="stat-card"><div>📈 ΔL (mm)</div><div class="stat-val" id="solidDeltaL">0.0000</div></div>
+                    <div class="stat-card"><div>α (×10⁻⁶/K)</div><div class="stat-val" id="solidAlpha">---</div></div>
+                </div>
+                <div class="note-micro">
+                    🔬 ΔL = α·L₀·ΔT. Thanh đối chứng là mốc so sánh (L₀ cố định).
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== CỘT 2: CHẤT LỎNG (sửa hệ số, thêm acetic acid) ================================= -->
+        <div class="column">
+            <div class="column-header">
+                <h2>💧 CHẤT LỎNG</h2>
+                <span class="badge">Nở khối · ΔV = β·V₀·ΔT</span>
+            </div>
+            <div class="column-content">
+                <div class="beaker-wrapper">
+                    <canvas id="liquidBeakerCanvas" class="beaker-canvas" width="400" height="220" style="width:100%; background:#fffef7;"></canvas>
+                    <div id="liquidWarning" style="text-align:center; margin-top:6px;"></div>
+                </div>
+                <div class="param-group">
+                    <div class="param-row">
+                        <span>🧪 V₀ (ml) tại 25°C</span>
+                        <input type="number" id="liquidV0Input" class="v0-input" step="any" value="180.0">
+                        <button id="applyLiquidV0" class="btn-small">Cập nhật</button>
+                    </div>
+                    <div class="material-btns" id="liquidMaterialGroup">
+                        <button class="mat-btn" data-liquid="water">💧 Nước (207×10⁻⁶/K)</button>
+                        <button class="mat-btn active" data-liquid="acetic">🧪 Acetic acid (1160×10⁻⁶/K)</button>
+                        <button class="mat-btn" data-liquid="ethanol">🍷 Rượu etylic (1100×10⁻⁶/K)</button>
+                    </div>
+                    <div class="temp-label">🌡️ Nhiệt độ chất lỏng: <span id="liquidTempVal">25</span> °C (-50 .. 70)</div>
+                    <input type="range" id="liquidTempSlider" class="slider-style" min="-50" max="70" value="25" step="1">
+                </div>
+                <div class="info-stats">
+                    <div class="stat-card"><div>📦 V (ml)</div><div class="stat-val" id="liquidCurrentV">---</div></div>
+                    <div class="stat-card"><div>📈 ΔV (ml)</div><div class="stat-val" id="liquidDeltaV">0.0000</div></div>
+                    <div class="stat-card"><div>β (×10⁻⁶/K)</div><div class="stat-val" id="liquidBeta">---</div></div>
+                </div>
+                <div class="note-micro">
+                    🥛 Cốc 1000ml, vạch 100ml. Hệ số β: nước 207, acetic acid 1160, rượu etylic 1100 (×10⁻⁶/K).
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== CỘT 3: CHẤT KHÍ (γ có đơn vị K⁻¹) ================================= -->
+        <div class="column">
+            <div class="column-header">
+                <h2>⚛️ CHẤT KHÍ</h2>
+                <span class="badge">Đẳng áp · V = V₀(1 + γ·ΔT) · γ = 1/273.15 K⁻¹</span>
+            </div>
+            <div class="column-content">
+                <div class="cylinder-wrap">
+                    <canvas id="gasPistonCanvas" class="gas-canvas" width="500" height="300" style="width:100%; background:#fefcf7;"></canvas>
+                    <div class="gas-badge" id="gasVolumeText">📊 Thể tích khí: -- ml</div>
+                </div>
+                <div class="param-group">
+                    <div class="param-row">
+                        <span>📌 V₀ (ml) tại 0°C</span>
+                        <input type="number" id="gasV0Input" class="v0-input" step="any" value="180.0">
+                        <button id="applyGasV0" class="btn-small">Cập nhật</button>
+                    </div>
+                    <div class="temp-label">🌡️ Nhiệt độ khí: <span id="gasTempVal">25</span> °C (-50 .. 150)</div>
+                    <input type="range" id="gasTempSlider" class="slider-style" min="-50" max="150" value="25" step="1">
+                </div>
+                <div class="info-stats">
+                    <div class="stat-card"><div>📦 V (ml)</div><div class="stat-val" id="gasCurrentV">---</div></div>
+                    <div class="stat-card"><div>📈 ΔV (ml)</div><div class="stat-val" id="gasDeltaV">0.0000</div></div>
+                    <div class="stat-card"><div>γ (K⁻¹)</div><div class="stat-val">0.003661</div></div>
+                </div>
+                <div class="note-micro">
+                    💨 Định luật Gay-Lussac: V = V₀(1 + γ·ΔT), γ = 1/273.15 K⁻¹.
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>✅ Hệ số nở: α (rắn), β (lỏng), γ (khí) đều có đơn vị K⁻¹ hoặc ×10⁻⁶/K. Cập nhật đúng giá trị nước (207), acetic acid (1160).</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 1. CHẤT RẮN - giữ nguyên
+    // --------------------------------------------------------------
+    const SOLID_MATS = { 
+        copper: { name:"Đồng", alpha:17e-6, color1:"#bd7430", color2:"#e3a060" }, 
+        aluminum: { name:"Nhôm", alpha:24e-6, color1:"#b8c7dd", color2:"#d4e2f5" }, 
+        iron: { name:"Sắt", alpha:12e-6, color1:"#7e8d9e", color2:"#a1b0c2" } 
+    };
+    let solidL0 = 200.0;
+    let solidMaterial = "copper";
+    let solidTemp = 25;
+    const SOLID_REF_TEMP = 25;
+    
+    function computeSolid() {
+        let alpha = SOLID_MATS[solidMaterial].alpha;
+        let deltaT = solidTemp - SOLID_REF_TEMP;
+        let deltaL = solidL0 * alpha * deltaT;
+        let L = solidL0 + deltaL;
+        return { L, deltaL, alphaMicro: alpha * 1e6 };
+    }
+    
+    function getBarWidthFromLength(lenMM) {
+        let maxLen = 450;
+        let minLen = 0;
+        let maxWidth = 320;
+        let minWidth = 45;
+        let width = minWidth + (lenMM / maxLen) * (maxWidth - minWidth);
+        return Math.min(maxWidth, Math.max(minWidth, width));
+    }
+    
+    function updateBars() {
+        let { L: currentExpL } = computeSolid();
+        let refL = solidL0;
+        let expWidth = getBarWidthFromLength(currentExpL);
+        let refWidth = getBarWidthFromLength(refL);
+        
+        let expBar = document.getElementById("expMetalBar");
+        let refBar = document.getElementById("refMetalBar");
+        if(expBar) {
+            expBar.style.width = expWidth + "px";
+            document.getElementById("expLengthLabel").innerHTML = `${currentExpL.toFixed(3)} mm`;
+            let mat = SOLID_MATS[solidMaterial];
+            expBar.style.background = `linear-gradient(90deg, ${mat.color1}, ${mat.color2})`;
+        }
+        if(refBar) {
+            refBar.style.width = refWidth + "px";
+            document.getElementById("refLengthLabel").innerHTML = `${refL.toFixed(3)} mm (L₀)`;
+            refBar.style.background = `linear-gradient(90deg, #6f7e8f, #8f9eb0)`;
+        }
+    }
+    
+    function refreshSolidUI() {
+        let { L, deltaL, alphaMicro } = computeSolid();
+        document.getElementById("solidCurrentL").innerHTML = L.toFixed(4);
+        document.getElementById("solidDeltaL").innerHTML = deltaL.toFixed(6);
+        document.getElementById("solidAlpha").innerHTML = alphaMicro.toFixed(1);
+        document.getElementById("solidTempVal").innerHTML = solidTemp;
+        updateBars();
+    }
+    
+    document.getElementById("applySolidL0").addEventListener("click",()=>{
+        let val = parseFloat(document.getElementById("solidL0Input").value);
+        if(isNaN(val) || val <= 0) alert("L₀ phải dương");
+        else if(val > 420) alert("L₀ nên ≤ 420mm");
+        else { solidL0 = val; refreshSolidUI(); }
+    });
+    document.getElementById("solidTempSlider").addEventListener("input",(e)=>{ solidTemp = parseInt(e.target.value); refreshSolidUI(); });
+    document.querySelectorAll("#solidMaterialGroup .mat-btn").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+            document.querySelectorAll("#solidMaterialGroup .mat-btn").forEach(b=>b.classList.remove("active"));
+            btn.classList.add("active");
+            solidMaterial = btn.getAttribute("data-solid");
+            refreshSolidUI();
+        });
+    });
+    
+    // --------------------------------------------------------------
+    // 2. CHẤT LỎNG - cập nhật hệ số: nước 207e-6, acetic acid 1160e-6, ethanol 1100e-6
+    // --------------------------------------------------------------
+    const LIQUIDS = { 
+        water: {beta:207e-6, color:"#4aa3df", name:"Nước"}, 
+        acetic: {beta:1160e-6, color:"#c9a87b", name:"Acetic acid"}, 
+        ethanol: {beta:1100e-6, color:"#c0a080", name:"Rượu etylic"} 
+    };
+    let liquidV0 = 180.0;
+    let liquidMaterial = "acetic";
+    let liquidTemp = 25;
+    const LIQ_REF = 25;
+    const MAX_CAP = 1000;
+    
+    function computeLiquid() {
+        let beta = LIQUIDS[liquidMaterial].beta;
+        let deltaT = liquidTemp - LIQ_REF;
+        let deltaV = liquidV0 * beta * deltaT;
+        let V = liquidV0 + deltaV;
+        return { V, deltaV, betaMicro: beta * 1e6 };
+    }
+    
+    function drawBeaker() {
+        let canvas = document.getElementById("liquidBeakerCanvas");
+        if(!canvas) return;
+        let container = canvas.parentElement;
+        let w = Math.max(container.clientWidth - 20, 350);
+        canvas.width = w;
+        canvas.height = 210;
+        let ctx = canvas.getContext("2d");
+        let { V } = computeLiquid();
+        let overflow = V > MAX_CAP;
+        let drawVol = overflow ? MAX_CAP : (V < 0 ? 0 : V);
+        let marginX = w * 0.12, topY = 22, bottomY = 180, cupWidth = w - 2 * marginX, cupHeight = bottomY - topY;
+        ctx.clearRect(0, 0, w, 210);
+        ctx.fillStyle = "#fdfaf0";
+        ctx.fillRect(marginX, topY, cupWidth, cupHeight);
+        ctx.strokeStyle = "#aa9f82";
+        ctx.strokeRect(marginX, topY, cupWidth, cupHeight);
+        for(let vol = 0; vol <= MAX_CAP; vol += 100){
+            let yTick = topY + cupHeight * (1 - (vol / MAX_CAP));
+            if(yTick > topY && yTick < bottomY){
+                ctx.beginPath();
+                ctx.moveTo(marginX - 8, yTick);
+                ctx.lineTo(marginX + cupWidth + 8, yTick);
+                ctx.strokeStyle = "#cdbba0";
+                ctx.stroke();
+                ctx.fillStyle = "#5f4e36";
+                ctx.font = "9px monospace";
+                ctx.fillText(vol + "ml", marginX - 32, yTick + 3);
+            }
+        }
+        let ratio = drawVol / MAX_CAP;
+        if(ratio > 0.98) ratio = 0.98;
+        if(ratio < 0.02) ratio = 0.02;
+        let liquidTop = bottomY - ratio * cupHeight;
+        ctx.fillStyle = LIQUIDS[liquidMaterial].color;
+        ctx.fillRect(marginX + 1, liquidTop, cupWidth - 2, bottomY - liquidTop);
+        ctx.fillStyle = "#1f3b4c";
+        ctx.font = "bold 10px";
+        ctx.fillText(`${V.toFixed(1)} ml`, marginX + 10, liquidTop - 4);
+        if(overflow){
+            ctx.fillStyle = "#ffccccaa";
+            ctx.fillRect(marginX + 2, topY - 10, cupWidth - 4, 14);
+            ctx.fillStyle = "#c0392b";
+            ctx.font = "bold 9px";
+            ctx.fillText("⚠️ TRÀN", marginX + cupWidth / 2 - 28, topY - 2);
+        }
+        let warnDiv = document.getElementById("liquidWarning");
+        if(overflow) warnDiv.innerHTML = '<span class="overflow-warning">⚠️ Cảnh báo: Thể tích > 1000ml, chất lỏng tràn miệng!</span>';
+        else warnDiv.innerHTML = '';
+    }
+    
+    function refreshLiquidUI(){
+        let { V, deltaV, betaMicro } = computeLiquid();
+        document.getElementById("liquidCurrentV").innerHTML = V.toFixed(4);
+        document.getElementById("liquidDeltaV").innerHTML = deltaV.toFixed(6);
+        document.getElementById("liquidBeta").innerHTML = betaMicro.toFixed(0);
+        document.getElementById("liquidTempVal").innerHTML = liquidTemp;
+        drawBeaker();
+    }
+    
+    document.getElementById("applyLiquidV0").addEventListener("click",()=>{
+        let val = parseFloat(document.getElementById("liquidV0Input").value);
+        if(isNaN(val) || val <= 0) alert("V₀ phải dương");
+        else if(val > MAX_CAP) alert(`V₀ không vượt quá ${MAX_CAP}ml`);
+        else { liquidV0 = val; refreshLiquidUI(); }
+    });
+    document.getElementById("liquidTempSlider").addEventListener("input",(e)=>{ liquidTemp = parseInt(e.target.value); refreshLiquidUI(); });
+    document.querySelectorAll("#liquidMaterialGroup .mat-btn").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+            document.querySelectorAll("#liquidMaterialGroup .mat-btn").forEach(b=>b.classList.remove("active"));
+            btn.classList.add("active");
+            liquidMaterial = btn.getAttribute("data-liquid");
+            refreshLiquidUI();
+        });
+    });
+    
+    // --------------------------------------------------------------
+    // 3. CHẤT KHÍ - giữ nguyên, thêm chú thích đơn vị gamma
+    // --------------------------------------------------------------
+    const GAMMA = 1 / 273.15;
+    let gasV0 = 180.0;
+    let gasTemp = 25;
+    let gasParticles = [];
+    let gasCanvas, gasCtx, gasGeom = null;
+    const PARTICLE_COUNT = 55;
+    
+    function computeGas() {
+        let deltaT = gasTemp - 0;
+        let V = gasV0 * (1 + GAMMA * deltaT);
+        if(V < 0) V = 0;
+        let deltaV = V - gasV0;
+        return { V, deltaV };
+    }
+    
+    function initGasParticles(geom) {
+        let parts = [];
+        for(let i = 0; i < PARTICLE_COUNT; i++){
+            parts.push({
+                x: geom.x + 12 + Math.random() * (geom.width - 24),
+                y: geom.pistonY + 10 + Math.random() * (geom.gasHeight - 20),
+                vx: (Math.random() - 0.5) * 1.4,
+                vy: (Math.random() - 0.5) * 1.4
+            });
+        }
+        return parts;
+    }
+    
+    function updateGasSpeeds() {
+        let Tk = gasTemp + 273.15;
+        let Tref = 25 + 273.15;
+        let speedFac = Math.sqrt(Tk / Tref);
+        for(let p of gasParticles){
+            let spd = Math.hypot(p.vx, p.vy);
+            let target = 1.2 * speedFac;
+            if(spd < 0.3) target = 0.8 * speedFac;
+            let angle = Math.atan2(p.vy, p.vx);
+            p.vx = Math.cos(angle) * target;
+            p.vy = Math.sin(angle) * target;
+        }
+    }
+    
+    function moveGasParticles(geom) {
+        if(!geom) return;
+        let { x: left, width, pistonY, bottomY } = geom;
+        let right = left + width;
+        let topBound = pistonY + 6;
+        let bottomBound = bottomY - 8;
+        for(let p of gasParticles){
+            p.x += p.vx;
+            p.y += p.vy;
+            if(p.x < left + 6){ p.x = left + 6; p.vx = -p.vx * 0.95; }
+            if(p.x > right - 6){ p.x = right - 6; p.vx = -p.vx * 0.95; }
+            if(p.y > bottomBound){ p.y = bottomBound; p.vy = -p.vy * 0.95; }
+            if(p.y < topBound){ p.y = topBound; p.vy = -p.vy * 0.95; }
+        }
+    }
+    
+    function drawGasScene(geom, V) {
+        if(!gasCtx) return;
+        let ctx = gasCtx;
+        let w = gasCanvas.width, h = gasCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+        let { x, width, bottomY, topY, pistonY, gasHeight } = geom;
+        ctx.fillStyle = "#f8f6ef";
+        ctx.fillRect(x, topY, width, bottomY - topY);
+        ctx.strokeStyle = "#aa9977";
+        ctx.strokeRect(x, topY, width, bottomY - topY);
+        let grad = ctx.createLinearGradient(x, pistonY, x, bottomY);
+        grad.addColorStop(0, "#cbe4fe");
+        grad.addColorStop(1, "#9dc3f0");
+        ctx.fillStyle = grad;
+        ctx.fillRect(x + 1, pistonY, width - 2, gasHeight);
+        for(let p of gasParticles){
+            ctx.beginPath();
+            let hue = 28 + (gasTemp / 100) * 36;
+            ctx.fillStyle = `hsl(${hue}, 75%, 58%)`;
+            ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.fillStyle = "#5d6d7e";
+        ctx.fillRect(x - 3, pistonY - 7, width + 6, 12);
+        ctx.fillStyle = "#2c3e50";
+        ctx.fillRect(x + width/2 - 12, pistonY - 22, 24, 18);
+        let stepVol = Math.max(20, Math.ceil(geom.maxDisplayVol / 6));
+        for(let vol = 0; vol <= geom.maxDisplayVol + stepVol; vol += stepVol){
+            let ratio = vol / geom.maxDisplayVol;
+            let yTick = bottomY - ratio * (bottomY - topY);
+            if(yTick > topY - 5 && yTick < bottomY + 5){
+                ctx.beginPath();
+                ctx.moveTo(x + width + 4, yTick);
+                ctx.lineTo(x + width + 26, yTick);
+                ctx.strokeStyle = "#5a4630";
+                ctx.stroke();
+                ctx.font = "bold 10px monospace";
+                ctx.fillStyle = "#1f3b2c";
+                ctx.fillText(vol + " ml", x + width + 30, yTick + 4);
+            }
+        }
+        ctx.fillStyle = "#c7252e";
+        ctx.font = "bold 11px monospace";
+        let curRatio = V / geom.maxDisplayVol;
+        let yCur = bottomY - curRatio * (bottomY - topY);
+        ctx.fillText(`▼ ${V.toFixed(1)} ml`, x + width + 32, yCur + 5);
+        ctx.fillStyle = "#1a4c6e";
+        ctx.font = "bold 11px";
+        ctx.fillText(`🌡️ ${gasTemp}°C`, x + width/2 - 35, topY - 10);
+    }
+    
+    function updateGasGeometry() {
+        let canvas = gasCanvas;
+        let container = canvas.parentElement;
+        let width = Math.max(container.clientWidth - 20, 400);
+        canvas.width = width;
+        canvas.height = 280;
+        let { V } = computeGas();
+        let cylX = canvas.width * 0.14, cylWidth = canvas.width * 0.68;
+        let bottomY = canvas.height - 42, topY = 50;
+        let maxHeight = bottomY - topY;
+        let V_at_150 = gasV0 * (1 + GAMMA * 150);
+        let maxDisplayVol = Math.max(V_at_150, gasV0 * 1.6, gasV0 + 180);
+        let heightRatio = V / maxDisplayVol;
+        if(heightRatio > 0.96) heightRatio = 0.96;
+        if(heightRatio < 0.05) heightRatio = 0.05;
+        let gasHeight = heightRatio * maxHeight;
+        let pistonY = bottomY - gasHeight;
+        let geom = { x: cylX, width: cylWidth, bottomY, topY, pistonY, gasHeight, maxHeight, maxDisplayVol };
+        if(gasParticles.length === 0 || !gasGeom || Math.abs((gasGeom?.gasHeight || 0) - gasHeight) > 35){
+            gasParticles = initGasParticles(geom);
+        } else {
+            for(let p of gasParticles){
+                if(p.y > bottomY - 8) p.y = bottomY - 12;
+                if(p.y < pistonY + 8) p.y = pistonY + 14;
+                if(p.x < cylX + 8) p.x = cylX + 10;
+                if(p.x > cylX + cylWidth - 12) p.x = cylX + cylWidth - 14;
+            }
+        }
+        return geom;
+    }
+    
+    function refreshGasUI(){
+        let { V, deltaV } = computeGas();
+        document.getElementById("gasCurrentV").innerHTML = V.toFixed(4);
+        document.getElementById("gasDeltaV").innerHTML = deltaV.toFixed(6);
+        document.getElementById("gasTempVal").innerHTML = gasTemp;
+        document.getElementById("gasVolumeText").innerHTML = `📊 Thể tích khí: ${V.toFixed(2)} ml | γ = 1/273.15 K⁻¹`;
+        gasGeom = updateGasGeometry();
+        updateGasSpeeds();
+        moveGasParticles(gasGeom);
+        drawGasScene(gasGeom, V);
+    }
+    
+    function animateGas() {
+        if(!gasGeom) { refreshGasUI(); requestAnimationFrame(animateGas); return; }
+        moveGasParticles(gasGeom);
+        let { V } = computeGas();
+        drawGasScene(gasGeom, V);
+        requestAnimationFrame(animateGas);
+    }
+    
+    gasCanvas = document.getElementById("gasPistonCanvas");
+    gasCtx = gasCanvas.getContext("2d");
+    document.getElementById("applyGasV0").addEventListener("click",()=>{
+        let val = parseFloat(document.getElementById("gasV0Input").value);
+        if(isNaN(val) || val <= 0) alert("V₀ > 0");
+        else { gasV0 = val; refreshGasUI(); }
+    });
+    document.getElementById("gasTempSlider").addEventListener("input",(e)=>{ gasTemp = parseInt(e.target.value); refreshGasUI(); });
+    
+    // Khởi chạy
+    refreshSolidUI();
+    refreshLiquidUI();
+    refreshGasUI();
+    animateGas();
+    window.addEventListener("resize", () => { refreshSolidUI(); refreshLiquidUI(); refreshGasUI(); });
+</script>
+</body>
+</html>
